@@ -1,0 +1,30 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: teleconsulting
+
+  datasource:
+    #url: jdbc:mysql://localhost:3306/idermatokymia
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  logging: level.org.hibernate.SQL=INFO
+      evel.org.hibernate.type=INFO
+
+application:
+  api:
+    jwt-header: Authorization
+    jwt-prefix: Bearer
+    jwt-duration: 3500
+    jwt-secret-key: ${JWT_SECRET_KEY}

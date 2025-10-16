@@ -1,0 +1,52 @@
+services:
+  mysql-service:
+    image: mysql:5.7.32
+    container_name: mysql-service
+    restart: always
+    environment:
+      MYSQL_DATABASE: idermatokymia
+      #MYSQL_USER: root
+      #MYSQL_PASSWORD: mysql
+      MYSQL_ROOT_PASSWORD: mysql
+    ports:
+      - '3306:3306'
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    restart: always
+    ports:
+      - '3308:8080'
+#
+#  minio:
+#    image: minio/minio:latest
+#    container_name: minio
+#    restart: always
+#    command: server /data --console-address ":9001"
+#    ports:
+#      - '9000:9000'
+#      - '9001:9001'
+#
+#    environment:
+#      MINIO_ROOT_USER: admin
+#      MINIO_ROOT_PASSWORD: password
+#
+#    volumes:
+#      - ./data/minio:/data
+
+
+#  backend:
+#    build: ./backend
+#    container_name: spring-app
+#    depends_on:
+#      - mysql
+#      - minio
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-service:3306/idermatokymia
+#      SPRING_DATASOURCE_USERNAME: root
+#      SPRING_DATASOURCE_PASSWORD: mysql
+#      MINIO_URL: http://minio:9000
+#      MINIO_ACCESS_KEY: admin
+#      MINIO_SECRET_KEY: password
+#    ports:
+#      - "8081:8081"
