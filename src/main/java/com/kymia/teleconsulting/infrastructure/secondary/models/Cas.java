@@ -26,13 +26,13 @@ public class Cas extends Auditable<Person> {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column
+    @Column(nullable = false)
     private UUID identifier;
 
-    @Column
+    @Column(nullable = false)
     private String description;
 
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private CasStatus status;
 
@@ -60,8 +60,4 @@ public class Cas extends Auditable<Person> {
     @JoinColumn(name = "agent_id")
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Agent agent;
-
-    @OneToMany(mappedBy = "cas")
-    @JsonIgnore
-    private Set<Permission> permissions;
 }

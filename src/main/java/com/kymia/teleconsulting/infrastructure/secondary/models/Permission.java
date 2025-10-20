@@ -25,7 +25,7 @@ public class Permission extends Auditable<Agent> {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column
+    @Column(nullable = false, unique = true)
     private UUID identifier;
 
     @Column
@@ -35,9 +35,4 @@ public class Permission extends Auditable<Agent> {
     @JoinColumn(name = "authority_id")
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Authorities authorities;
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "cas_id")
-    @OnDelete(action = OnDeleteAction.CASCADE)
-    private Cas cas;
 }

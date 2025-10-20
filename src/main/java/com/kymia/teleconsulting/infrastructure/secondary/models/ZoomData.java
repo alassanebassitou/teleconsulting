@@ -24,24 +24,24 @@ public class ZoomData extends Auditable<Person> {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column
+    @Column(nullable = false)
     private Integer duration;
 
-    @Column
+    @Column(nullable = false)
     private String hostId;
     private String joinUrl;
     private LocalTime startTime;
     private String startUrl;
 
-    @Column
+    @Column(nullable = false)
     private String status;
     private String timeZone;
     private String topic;
 
-    @Column
+    @Column(nullable = false)
     private Integer type;
 
-    @Column
+    @Column(nullable = false)
     private UUID uuid;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

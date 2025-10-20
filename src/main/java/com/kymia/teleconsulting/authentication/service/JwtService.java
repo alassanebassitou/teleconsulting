@@ -1,24 +1,36 @@
-package com.kymia.teleconsulting.shared.utils;
+package com.kymia.teleconsulting.authentication.service;
 
+import com.kymia.teleconsulting.domain.aggregate.security.ConsultingJwtAuthentication;
+import com.kymia.teleconsulting.domain.aggregate.security.ParsedToken;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.convert.ConversionService;
 import org.springframework.core.convert.support.DefaultConversionService;
 import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.PostConstruct;
+import java.nio.charset.StandardCharsets;
+import java.security.Key;
 import java.time.Duration;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import static io.jsonwebtoken.SignatureAlgorithm.HS256;
+import static com.kymia.teleconsulting.shared.utils.LambdaUtils.by;
 import static java.lang.Math.toIntExact;
 import static java.time.Instant.now;
 import static java.time.temporal.ChronoUnit.MINUTES;
@@ -26,7 +38,8 @@ import static java.time.temporal.ChronoUnit.SECONDS;
 import static java.util.Date.from;
 import static java.util.regex.Pattern.compile;
 
-@Service
+@Component
+@Slf4j
 public class JwtService {
 
     public static final String COOKIE_NAME = "token";
@@ -42,7 +55,10 @@ public class JwtService {
 
     @Getter
     @Value("${application.api.jwt-secret-key}")
-    private String secretKey;
+    private String SECRET;
+
+    @Value("${application.api.jwt-duration}")
+    private Long durationToken;
 
     private Pattern tokenExtractor;
 
@@ -69,7 +85,8 @@ public class JwtService {
 
     @PostConstruct
     public void init() {
-        tokenExtractor = compile("(?:" + authPrefix + ")?\\s*(\\S+)\\s*$");
+        tokenExtractor = compile("(?:" + prefix + ")?\\s*(\\S+)\\s*$");
+
     }
 
     public String refresh(ParsedToken parsedToken, UserDetails user) {
@@ -80,12 +97,17 @@ public class JwtService {
         return generateTokenFromClaims(parsedToken.getClaims());
     }
 
-    public ParsedToken parse(String token) {
-        return new ParsedToken(token, getSecret(), getConversionService());
+    private Key getSecretKey(){
+        byte[] keyByte = Decoders.BASE64.decode(SECRET);
+        return Keys.hmacShaKeyFor(keyByte);
     }
 
-    public String getToken(HttpServletRequest request) {
-        return Optional.ofNullable(request.getHeader(authHeader))
+    public ParsedToken parse(String token) {
+        return new ParsedToken(token, getSecretKey(), getConversionService());
+    }
+
+    public String getToken(@NotNull HttpServletRequest request) {
+        return Optional.ofNullable(request.getHeader(header))
                 .map(tokenExtractor::matcher)
                 .filter(Matcher::matches)
                 .map(matcher -> matcher.group(1))
@@ -94,23 +116,23 @@ public class JwtService {
 
     public void addTokenToResponse(HttpServletResponse response, String token) {
         response.addCookie(getCookie(token));
-        response.addHeader(authHeader, authPrefix + ' ' + token);
+        response.addHeader(header, prefix + ' ' + token);
     }
 
     private Cookie getCookie(String token) {
-        return getCookie(token, toIntExact(Duration.ofMinutes(expirationDuration).get(SECONDS)));
+        return getCookie(token, toIntExact(Duration.ofMinutes(durationToken).get(SECONDS)));
     }
 
     public String generateTokenFromClaims(Map<String, Object> claims) {
         return Jwts.builder()
                 .setClaims(new HashMap<>(claims))
                 .setExpiration(getExpirationDate())
-                .signWith(HS256, secret)
+                .signWith(getSecretKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
     private Date getExpirationDate() {
-        return from(now().plus(expirationDuration, MINUTES));
+        return from(now().plus(durationToken, MINUTES));
     }
 
     public Authentication getAuthentication(ParsedToken token) {

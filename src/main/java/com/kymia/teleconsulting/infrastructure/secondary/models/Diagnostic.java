@@ -19,21 +19,23 @@ public class Diagnostic extends Auditable<Agent> {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private  Long id;
 
-    @Column
+    @Column(nullable = false)
     private Boolean finalDiagnostic;
 
-    @Column
+    @Column(nullable = false)
     private String prescription;
 
     @Column
     private String diagnostic;
 
-    @Column
-    private String treatment;
+    @Column(nullable = false)
+    private String treatment;//field duplicate it exists into Cas class
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "agent_id")
     private Agent agent;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "cas_id")
     private Cas cas;
 }

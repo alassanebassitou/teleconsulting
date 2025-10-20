@@ -13,13 +13,13 @@ import java.time.LocalDate;
 import java.util.Set;
 
 @Entity
+@Table
 @Builder
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonIgnoreProperties({"hibernateLazyInitializer","handler"})
-@DiscriminatorValue(value = "PATIENT")
 public class Patient extends Person{
 
     @Column
@@ -40,24 +40,24 @@ public class Patient extends Person{
     @Enumerated(EnumType.STRING)
     private ActivitySector activitySector;
 
-    @Column
+    @Column(nullable = false)
     private String antecedents;
 
-    @Column
+    @Column(nullable = false)
     private Boolean completeProfile;
 
     @Column
     private Long userId;
 
-    @OneToMany(mappedBy = "patient")
+    @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Transaction> transactions;
 
-    @OneToMany(mappedBy = "patient")
+    @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Consultation> consultations;
 
-    @OneToMany(mappedBy = "patient")
+    @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Discussion> discussions;
 }

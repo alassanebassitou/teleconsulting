@@ -21,18 +21,18 @@ import java.time.LocalDateTime;
 public abstract class Auditable<T> implements Serializable {
 
     @CreatedBy
-    @Column(name = "create_by", nullable = false)
+    @Column(name = "create_by")
     private T createBy;
 
     @CreatedDate
-    @Column(name = "create_at", nullable = false)
+    @Column(name = "create_at", nullable = false, updatable = false)
     private LocalDateTime createDate;
 
     @LastModifiedBy
-    @Column(name = "update_by", nullable = false)
+    @Column(name = "update_by")
     private T updateBy;
 
     @LastModifiedDate
-    @Column(name = "update_at", nullable = false)
+    @Column(name = "update_at")
     private LocalDateTime updateDate;
 }

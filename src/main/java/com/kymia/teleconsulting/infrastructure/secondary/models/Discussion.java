@@ -22,10 +22,10 @@ public class Discussion extends Auditable<Person> {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column
+    @Column(nullable = false)
     private String content;
 
-    @Column(name = "entity_type")
+    @Column(name = "entity_type", nullable = false)
     @Enumerated(EnumType.STRING)
     private DiscussionEntityType discussionEntityType;
 

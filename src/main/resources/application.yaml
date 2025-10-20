@@ -1,5 +1,8 @@
+
 server:
   port: 8081
+
+
 spring:
   application:
     name: teleconsulting
@@ -10,7 +13,6 @@ spring:
     username: ${DATABASE_USERNAME}
     password: ${DATABASE_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -18,9 +20,13 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
+  open-in-view: false
 
-  logging: level.org.hibernate.SQL=INFO
-      evel.org.hibernate.type=INFO
+  thymeleaf:
+    check-template-location: false
+
+logging: level.org.hibernate.SQL=INFO
+    level.org.hibernate.type=INFO
 
 application:
   api:
@@ -28,3 +34,24 @@ application:
     jwt-prefix: Bearer
     jwt-duration: 3500
     jwt-secret-key: ${JWT_SECRET_KEY}
+
+  cors:
+    allowed-origins: http://localhost:4200
+    allowed-methods: "*"
+    allowed-headers: "*"
+    exposed-headers: "*"
+    allow-credentials: false
+    #max-age: 300
+
+#The path for the JSON API documentation and Swagger UI path
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui-custom.html
+
+schedule:
+  expiration.rendezvous.time: 86
+  expiration.payment.time: 72
+  expiration.validation.time: 48
+  delay: 1000

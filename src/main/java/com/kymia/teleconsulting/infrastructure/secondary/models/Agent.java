@@ -15,13 +15,13 @@ import java.time.LocalDate;
 import java.util.Set;
 
 @Entity
+@Table
 @Builder
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonIgnoreProperties({"hibernateLazyInitializer","handler"})
-@DiscriminatorValue(value = "AGENT")
 public class Agent extends Person{
 
     @Column
@@ -33,7 +33,7 @@ public class Agent extends Person{
     @Column
     private String bibliography;
 
-    @Column
+    @Column(nullable = false)
     private LocalDate diplomaDate;
 
     @Column(columnDefinition = "FLOAT DEFAULT 3.0")
@@ -61,16 +61,16 @@ public class Agent extends Person{
     @Column
     private String number;
 
-    @Column
+    @Column(nullable = false)
     private String registrationNumber;
 
-    @Column
+    @Column(nullable = false)
     private String exerciseCountry;
 
     @Column
     private String fcmid;
 
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private StatusAgent statusAgent;
 
@@ -78,7 +78,7 @@ public class Agent extends Person{
     @Enumerated(EnumType.STRING)
     private AgentType agentType;
 
-    @Column(columnDefinition = "DECIMAL(4,3)")
+    @Column(columnDefinition = "DECIMAL(4,3)", nullable = false)
     private BigDecimal consultationPrice;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
@@ -86,18 +86,6 @@ public class Agent extends Person{
     @OnDelete(action = OnDeleteAction.CASCADE)
     //@JsonIgnore
     private Domain domain;
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "agent_pattern", joinColumns = @JoinColumn(name = "agent_id"),
-            inverseJoinColumns = @JoinColumn(name = "pattern_id")
-    )
-    private Set<WorkPattern> workPatterns;
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "agent_exception", joinColumns = @JoinColumn(name = "agent_id"),
-            inverseJoinColumns = @JoinColumn(name = "exception_id")
-    )
-    private Set<WorkException> workExceptions;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "authority_id")
@@ -112,4 +100,8 @@ public class Agent extends Person{
     @OneToMany(mappedBy = "agent")
     @JsonIgnore
     private Set<Discussion> discussions;
+
+    @OneToOne(mappedBy = "agent", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private Agenda agenda;
 }

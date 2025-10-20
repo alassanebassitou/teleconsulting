@@ -24,11 +24,11 @@ public class Authorities implements Serializable {
     @Column(name = "authority", nullable = false, unique = true)
     private String name;
 
-    @OneToMany(mappedBy = "authorities")
+    @OneToMany(mappedBy = "authorities", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Agent> agents;
 
-    @OneToMany(mappedBy = "authorities")
+    @OneToMany(mappedBy = "authorities", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Permission> permissions;
 

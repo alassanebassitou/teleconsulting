@@ -22,7 +22,7 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-public class Consultation extends Auditable<Person> {
+public class Consultation extends Auditable<Agent> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -34,10 +34,10 @@ public class Consultation extends Auditable<Person> {
     @Column
     private String callUrl;
 
-    private LocalDate consultationDate;
-
+    @Column(nullable = false)
     private LocalTime availableStartTime;
 
+    @Column(nullable = false)
     private LocalTime availableEndTime;
 
     @Column(nullable = false)
@@ -56,7 +56,7 @@ public class Consultation extends Auditable<Person> {
     @Column
     private String explorationParClinic;
 
-    @Column
+    @Column(nullable = false)
     private String treatment;
 
     @Column
@@ -69,7 +69,6 @@ public class Consultation extends Auditable<Person> {
     private Boolean archived;
 
     @Column(columnDefinition = "TEXT")
-    //@Convert(converter = StringList.class)
     private List<String> images;
 
     private Media prescription;
@@ -86,11 +85,11 @@ public class Consultation extends Auditable<Person> {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Agent agent;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "transaction_id")
     private Transaction transaction;
 
-    @OneToMany(mappedBy = "consultation")
+    @OneToMany(mappedBy = "consultation", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Discussion> discussions;
 }

@@ -22,7 +22,7 @@ public class Domain extends Auditable<Agent> {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column(nullable = true, unique = true)
+    @Column(nullable = false, unique = true)
     private String name;
 
     @Column
@@ -34,7 +34,7 @@ public class Domain extends Auditable<Agent> {
     @Column(nullable = false)
     private String icon;
 
-    @OneToMany(mappedBy = "domain")
+    @OneToMany(mappedBy = "domain", cascade = CascadeType.ALL)
     @JsonIgnore
     private Set<Agent> agents;
 }

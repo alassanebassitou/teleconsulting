@@ -37,9 +37,6 @@ public class Transaction extends Auditable<Patient> {
     @Column(nullable = false)
     private String paymentProof;
 
-    @Column
-    private LocalDate transactionDate;
-
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "patient_id")
     @OnDelete(action = OnDeleteAction.CASCADE)

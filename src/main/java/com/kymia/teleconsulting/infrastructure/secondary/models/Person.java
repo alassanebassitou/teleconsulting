@@ -1,6 +1,8 @@
 package com.kymia.teleconsulting.infrastructure.secondary.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.google.common.base.Strings;
+import com.kymia.teleconsulting.domain.aggregate.PersonDto;
 import com.kymia.teleconsulting.shared.jpa.Auditable;
 import com.kymia.teleconsulting.domain.enums.Gender;
 import com.kymia.teleconsulting.domain.enums.UserStatus;
@@ -15,7 +17,7 @@ import lombok.Setter;
 @Table(name = "person")
 @Getter
 @Setter
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@Inheritance(strategy = InheritanceType.JOINED)
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @AllArgsConstructor
 @NoArgsConstructor
@@ -31,18 +33,18 @@ public abstract class Person extends Auditable<Person> {
     @Column(nullable = false)
     private String password;
 
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private UserStatus status;
 
-    @Column
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private UserType type;
 
-    @Column(name = "last_name")
+    @Column(name = "last_name", nullable = false)
     private String lastname;
 
-    @Column(name = "first_name")
+    @Column(name = "first_name", nullable = false)
     private String firstname;
 
     @Column
@@ -57,4 +59,23 @@ public abstract class Person extends Auditable<Person> {
     @Column
     @Enumerated(EnumType.STRING)
     private Gender gender;
+
+    public static PersonDto toDomain(Person person) {
+        PersonDto dto = new PersonDto();
+        dto.setLastname(person.getLastname());
+        dto.setFirstname(person.getFirstname());
+        dto.setEmail(person.getEmail());
+        dto.setPassword(person.getPassword());
+        dto.setUserType(person.getType());
+
+        if (!Strings.isNullOrEmpty(person.getPhone())){
+            dto.setPhone(person.getPhone());
+        }
+
+        if (!Strings.isNullOrEmpty(person.getPicture())){
+            dto.setPhone(person.getPicture());
+        }
+        return dto;
+    }
+
 }
