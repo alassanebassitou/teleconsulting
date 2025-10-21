@@ -33,6 +33,6 @@ public abstract class Auditable<T> implements Serializable {
     private T updateBy;
 
     @LastModifiedDate
-    @Column(name = "update_at")
+    @Column(name = "update_at", updatable = true)
     private LocalDateTime updateDate;
 }

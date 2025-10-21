@@ -10,8 +10,8 @@ public class ConsultingPublicRoutesMatcher extends PublicRoutesMatcher{
         super(
                 PathPatternRequestMatcher.withDefaults().matcher("/users/login"),
                 PathPatternRequestMatcher.withDefaults().matcher("/admins"),
-                PathPatternRequestMatcher.withDefaults().matcher("/agent/register"),
-                PathPatternRequestMatcher.withDefaults().matcher("/patient/register")
+                PathPatternRequestMatcher.withDefaults().matcher("/agents/register"),
+                PathPatternRequestMatcher.withDefaults().matcher("/patients/register")
         );
     }
 }

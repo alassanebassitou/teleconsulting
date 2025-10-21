@@ -56,7 +56,7 @@ public class AuthenticationTokenFilter implements Filter {
                 return;
             }
         }
-        log.info("Request url: ", ((HttpServletRequest) servletRequest).getRequestURI());
+        log.info("Request url: {}", ((HttpServletRequest) servletRequest).getRequestURI());
         filterChain.doFilter(request, servletResponse);
     }
 

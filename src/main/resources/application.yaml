@@ -44,11 +44,12 @@ application:
     #max-age: 300
 
 #The path for the JSON API documentation and Swagger UI path
-springdoc:
-  api-docs:
-    path: /api-docs
-  swagger-ui:
-    path: /swagger-ui-custom.html
+#springdoc:
+#  api-docs:
+#    path: /api-docs
+#  swagger-ui:
+#    path: /swagger-ui-custom.html
+#    operations-sorter: method
 
 schedule:
   expiration.rendezvous.time: 86

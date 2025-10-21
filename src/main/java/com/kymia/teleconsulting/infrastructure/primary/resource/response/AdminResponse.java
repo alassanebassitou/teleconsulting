@@ -13,20 +13,9 @@ import lombok.Setter;
 public class AdminResponse {
 
     private String email;
-    private String password;
     private String lastname;
     private String firstname;
     private String phone;
     private String picture;
 
-    /*public static AdminResponse convertToResponse(AdminDto adminDto){
-        AdminResponse response = new AdminResponse();
-       response.setEmail(adminDto.getEmail());
-       response.setLastname(adminDto.getLastname());
-       response.setFirstname(adminDto.getFirstname());
-       response.setPicture(adminDto.getPicture());
-       response.setPhone(adminDto.getPhone());
-
-       return response;
-    }*/
 }

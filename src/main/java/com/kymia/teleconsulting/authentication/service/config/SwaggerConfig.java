@@ -1,4 +1,4 @@
-package com.kymia.teleconsulting.authentication.service.config.mapper;
+package com.kymia.teleconsulting.authentication.service.config;
 
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;

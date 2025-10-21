@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -29,47 +30,32 @@ public class AdminService {
     private final PasswordEncoder encoder;
     private final AccessCheckerService accessCheckerService;
 
+    @Transactional
     public AdminDto create(AdminDto adminDto) throws MultipleUsersFoundWithEmailException, InvalidEmailException {
 
         Pattern pattern = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}");
         Matcher mat = pattern.matcher(adminDto.getEmail());
 
-        log.info("Here is the adminDto email object: {}", adminDto.getEmail());
+        //log.info("Here is the adminDto email object: {}", adminDto.getEmail());
 
         if (mat.matches()){
             if (userRepository.existsUserByEmail(adminDto.getEmail())){
                 throw new MultipleUsersFoundWithEmailException(adminDto.getEmail());
             }else{
-                Admin admin = Admin.toEntity(adminDto);
+                Admin admin = adminMapper.toEntity(adminDto);
                 admin.setPassword(encoder.encode(adminDto.getPassword()));
                 admin.setStatus(UserStatus.ACTIVE);
                 admin.setType(UserType.ADMIN);
-                log.info("Here is the admin object: {}", admin.getStatus());
+                //log.info("Here is the admin object: {}", admin.getStatus());
 
                 AdminDto dto = adminRepository.saveAdmin(admin);
-                log.info("Here is the adminDto password and email object: {} {}", dto.getPassword(), dto.getStatus());
+                //log.info("Here is the adminDto password and email object: {} {}", dto.getPassword(), dto.getStatus());
                 return dto;
             }
         }else {
-            throw new InvalidEmailException(accessCheckerService.getAuthenticatedUser());
+            throw new InvalidEmailException(accessCheckerService.getAuthenticatedUser(), adminDto.getEmail());
         }
     }
-    /*private AdminDto from(Admin admin){
-        AdminDto adminDto = new AdminDto();
-        adminDto.setEmail(admin.getEmail());
-        adminDto.setPassword(admin.getPassword());
-        adminDto.setLastname(admin.getLastname());
-        adminDto.setFirstname(admin.getFirstname());
-
-        if (!Strings.isNullOrEmpty(admin.getPhone())){
-            adminDto.setPhone(admin.getPhone());
-        }
-        if (!Strings.isNullOrEmpty(admin.getPicture())){
-            adminDto.setPicture(admin.getPicture());
-        }
-
-        return adminDto;
-    }*/
 }
 
 

@@ -20,15 +20,12 @@ public class PublicRoutesMatcher implements RequestMatcher {
 
     private static final List<RequestMatcher> COMMON_MATCHERS = Stream.of(
             //"swagger",
-                    "swagger-ui/",
-                    "swagger-ui.html",
-                    "swagger-ui-custom.html",
-                    "v3/api-docs/",
-                    "api-docs",
-                    "swagger-resources/",
-                    "webjars/",
-                    "images/")
-            .map(route -> "/" + route + "**")
+                    "/swagger-ui/**",
+                    "/v3/api-docs*/**",
+                    "/swagger-resources/**",
+                    "/webjars/**",
+                    "/images/**")
+            //.map(route -> "/" + route + "**")
             .map(pattern -> PathPatternRequestMatcher.withDefaults().matcher(pattern))
             .collect(toList());
 

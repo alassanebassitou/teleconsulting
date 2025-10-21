@@ -15,7 +15,7 @@ import org.springframework.stereotype.Repository;
 public class AdminRepositoryImpl implements AdminRepository {
 
     private final CrudAdminRepository crudAdminRepository;
-    private final AdminMapper adminMapper;
+    //private AdminMapper adminMapper;
 
     @Override
     public AdminDto saveAdmin(Admin admin) {

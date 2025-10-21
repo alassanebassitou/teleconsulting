@@ -1,4 +1,7 @@
 package com.kymia.teleconsulting.infrastructure.secondary.repository;
 
-public interface CrudCity /*extends CrudRepository<City, Long> */{
+import com.kymia.teleconsulting.infrastructure.secondary.models.City;
+import org.springframework.data.repository.CrudRepository;
+
+public interface CrudCity extends CrudRepository<City, Long> {
 }
